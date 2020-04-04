@@ -1,0 +1,106 @@
+<template>
+  <el-table
+    height="calc(100vh - 220px)"
+    v-loading.lock="loading"
+    show-overflow-tooltip
+    highlight-current-row
+    default-expand-all
+    row-key="id"
+    :data="elements"
+    :tree-props="{children: children}"
+    @row-dblclick="handleEdit"
+    @sort-change="handleSort"
+    @selection-change="handleSelect"
+  >
+    <!-- 选择框 -->
+    <el-table-column align="center" width="60" type="selection" min-width="5%" />
+
+    <!-- 实体数据 -->
+    <el-table-column
+      v-for="(col, index) of cols"
+      :key="index"
+      :label="col.label"
+      :prop="col.field"
+      :formatter="col.formatter"
+      :sortable="col.sortable ? 'custom' : false"
+      :min-width="col.width + '%'"
+      :header-align="index === 0 && children ? 'left' : (col.align || 'center')"
+      :align="index === 0 && children ? 'left' : (col.align || 'center')"
+    />
+
+    <el-table-column
+      align="center"
+      width="60"
+      label="添加"
+      min-width="10%"
+      v-if="editable && children"
+    >
+      <el-button
+        slot-scope="scope"
+        type="text"
+        icon="el-icon-plus"
+        size="small"
+        @click="handleAddChild(scope.row)"
+      />
+    </el-table-column>
+  </el-table>
+</template>
+
+<script>
+export default {
+  name: 'EntityTable',
+  props: {
+    cols: {
+      type: Array,
+      default() {
+        return []
+      }
+    },
+    elements: {
+      type: Array,
+      default() {
+        return []
+      }
+    },
+    loading: {
+      default: false
+    },
+    children: {
+      type: String,
+      default: ''
+    },
+    editable: {
+      default: true
+    }
+  },
+  methods: {
+    handleEdit(row) {
+      if (this.editable) {
+        this.$emit('edit', row)
+      }
+    },
+    handleSort({ prop, order }) {
+      let field = prop
+      let direction = ''
+      switch (order) {
+        case 'ascending':
+          direction = 'ASC'
+          break
+        case 'descending':
+          direction = 'DESC'
+          break
+        default:
+          field = ''
+          break
+      }
+      this.$emit('sort', field, direction)
+    },
+    handleSelect(rows) {
+      this.$emit('select', rows)
+    },
+    handleAddChild(row) {
+      this.$emit('addChild', row)
+    }
+  }
+}
+</script>

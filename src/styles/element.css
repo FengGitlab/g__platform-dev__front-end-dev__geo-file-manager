@@ -1,0 +1,45 @@
+.el-button-group>.el-button {
+  float: none;
+}
+
+.el-transfer {
+  width: 600px;
+}
+
+.el-transfer-panel__item {
+  display: block !important;
+}
+
+.el-transfer__buttons {
+  padding: 0;
+  text-align: center;
+  width: 100px;
+  box-sizing: border-box;
+}
+
+.el-transfer__buttons button {
+  margin: 0 !important;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.el-transfer__buttons button:last-of-type {
+  order: 2;
+  border-radius: 0 4px 4px 0;
+  margin-left: 1px !important;
+}
+
+.el-transfer-panel {
+  width: 250px;
+}
+
+.el-dialog {
+  margin: 80px auto 20px !important;
+}
+
+.el-dialog__body {
+  padding: 20px;
+  overflow: hidden;
+}
