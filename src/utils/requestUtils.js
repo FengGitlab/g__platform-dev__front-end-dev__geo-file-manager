@@ -1,5 +1,6 @@
 import that from '@/main'
 import axios from 'axios'
+import project from '@/configs/project'
 import { Message } from 'element-ui'
 import { getToken, removeToken } from '@/utils/tokenUtils'
 import { deepCopyPojo } from '@/utils/objectUtils'
@@ -7,7 +8,7 @@ import { deepCopyPojo } from '@/utils/objectUtils'
 const tokenKey = 'Token'
 
 const request = axios.create({
-  baseURL: 'http://192.168.100.100:8088/',
+  baseURL: project.baseRequestUrl,
   timeout: 10000
 })
 

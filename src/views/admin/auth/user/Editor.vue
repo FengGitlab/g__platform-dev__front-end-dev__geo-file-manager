@@ -4,14 +4,15 @@
     :title="formData.id ? '#' + formData.id : '新建'"
     :visible="editShow"
     :close-on-click-modal="false"
-    @close="finish"
+    @close="close"
   >
     <el-form
       ref="form"
       label-width="120px"
       v-loading.lock="loading"
       :model="formData"
-      :rules="rules"
+      :rules="editShow ? rules : {}"
+      :validate-on-rule-change="false"
     >
       <el-row :gutter="20">
         <el-col :span="12">
@@ -81,7 +82,7 @@ export default {
           type: 'string',
           required: true,
           message: '非空字段',
-          trigger: 'blur'
+          trigger: 'change'
         }
       ],
       loginFailTimes: [
@@ -95,28 +96,35 @@ export default {
     }
 
     return {
+      editUrl: '',
       formData: defaultFormData,
       defaultFormData: defaultFormData,
-      options: {},
       rules: rules,
+
+      options: {},
+
       editShow: false,
       loading: false
     }
   },
   methods: {
     fetchSave() {
-      this.loading = true
-      request
-        .post('/api/admin/user', null, {
-          params: this.formData
-        })
-        .then(result => {
-          this.finish(true)
-          this.loading = false
-        })
-        .catch(error => {
-          this.loading = false
-        })
+      this.$refs.form.validate(valid => {
+        if (valid) {
+          this.loading = true
+          request
+            .post('/api/admin/user', null, {
+              params: this.formData
+            })
+            .then(result => {
+              this.finish()
+              this.loading = false
+            })
+            .catch(error => {
+              this.loading = false
+            })
+        }
+      })
     },
     fetchOptions() {
       this.loading = true
@@ -131,20 +139,24 @@ export default {
         })
     },
     edit(entity) {
-      this.fetchOptions()
+      this.fetchOptions() // 获取可选项
 
-      this.formData = copyValues(entity, this.defaultFormData)
-      this.formData.roleIds = entity.roles
+      this.formData = copyValues(entity, this.defaultFormData) // 单独构建的表单项
+      this.formData.roleIds = entity.roles // 填充 roleIds
         ? entity.roles.map(role => role.id)
-        : [] // 填充 roleIds
+        : []
 
-      this.editShow = true
+      this.editShow = true // 弹窗显示
     },
-    finish(refetch) {
+    finish() {
       this.editShow = false
       this.formData = this.defaultFormData
-      this.$refs.form.clearValidate()
-      this.$emit('finish', refetch) // 是否重新获取列表
+      this.$emit('finish')
+    },
+    close() {
+      this.editShow = false
+      this.formData = this.defaultFormData
+      this.$emit('close')
     }
   }
 }

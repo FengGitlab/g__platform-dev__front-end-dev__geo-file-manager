@@ -4,7 +4,7 @@
     :title="formData.id ? '#' + formData.id : '新建'"
     :visible="editShow"
     :close-on-click-modal="false"
-    @close="finish"
+    @close="close"
   >
     <el-form ref="form" resize="vertical" label-width="60px">
       <el-row :gutter="20">
@@ -54,11 +54,15 @@ export default {
       this.formData = copyValues(entity, this.defaultFormData)
       this.editShow = true
     },
-    finish(refetch) {
+    finish() {
       this.editShow = false
       this.formData = this.defaultFormData
-      this.$refs.form.clearValidate()
-      this.$emit('finish', refetch) // 是否重新获取列表
+      this.$emit('finish')
+    },
+    close() {
+      this.editShow = false
+      this.formData = this.defaultFormData
+      this.$emit('close')
     }
   }
 }

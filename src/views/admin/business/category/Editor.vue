@@ -4,14 +4,15 @@
     :title="formData.id ? '#' + formData.id : '新建'"
     :visible="editShow"
     :close-on-click-modal="false"
-    @close="finish"
+    @close="close"
   >
     <el-form
       ref="form"
       label-width="100px"
       v-loading.lock="loading"
       :model="formData"
-      :rules="rules"
+      :rules="editShow ? rules : {}"
+      :validate-on-rule-change="false"
     >
       <el-row :gutter="20">
         <el-col :span="24">
@@ -76,28 +77,36 @@ export default {
   },
   methods: {
     fetchSave() {
-      this.loading = true
-      request
-        .post('/api/admin/category', null, {
-          params: this.formData
-        })
-        .then(result => {
-          this.finish(true)
-          this.loading = false
-        })
-        .catch(error => {
-          this.loading = false
-        })
+      this.$refs.form.validate(valid => {
+        if (valid) {
+          this.loading = true
+          request
+            .post('/api/admin/category', null, {
+              params: this.formData
+            })
+            .then(result => {
+              this.finish()
+              this.loading = false
+            })
+            .catch(error => {
+              this.loading = false
+            })
+        }
+      })
     },
     edit(entity) {
       this.formData = copyValues(entity, this.defaultFormData)
       this.editShow = true
     },
-    finish(refetch) {
+    finish() {
       this.editShow = false
       this.formData = this.defaultFormData
-      this.$refs.form.clearValidate()
-      this.$emit('finish', refetch) // 是否重新获取列表
+      this.$emit('finish')
+    },
+    close() {
+      this.editShow = false
+      this.formData = this.defaultFormData
+      this.$emit('close')
     }
   }
 }

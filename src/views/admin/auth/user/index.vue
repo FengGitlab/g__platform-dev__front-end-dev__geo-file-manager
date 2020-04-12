@@ -191,7 +191,7 @@ export default {
       this.$refs.editor.edit(entity)
     },
     handleEditFinish(refetch) {
-      refetch && this.fetchPage()
+      this.fetchPage()
     },
     handleSort(field, direction) {
       this.requestParams.sortField = field
