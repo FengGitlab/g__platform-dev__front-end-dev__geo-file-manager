@@ -40,18 +40,12 @@
 </template>
 
 <script>
-import EntitySearch from '@/components/EntitySearch'
-import EntityTable from '@/components/EntityTable'
-import EntityPagination from '@/components/EntityPagination'
 import Editor from './Editor'
 import request from '@/utils/requestUtils'
 import { getTitleByPermission } from '@/utils/menuUtils'
 
 export default {
   components: {
-    EntitySearch,
-    EntityTable,
-    EntityPagination,
     Editor
   },
   data() {
@@ -81,7 +75,9 @@ export default {
         label: '权限',
         width: 50,
         formatter(row) {
-          return row.permissions.map(permission => getTitleByPermission(permission.name)).join(', ')
+          return row.permissions
+            .map(permission => getTitleByPermission(permission.name))
+            .join(', ')
         }
       },
       {
@@ -169,8 +165,8 @@ export default {
     handleEdit(entity) {
       this.$refs.editor.edit(entity)
     },
-    handleEditFinish(refetch) {
-      refetch && this.fetchPage()
+    handleEditFinish() {
+      this.fetchPage()
     },
     handleSort(field, direction) {
       this.requestParams.sortField = field

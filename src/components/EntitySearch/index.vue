@@ -45,20 +45,3 @@ export default {
   }
 }
 </script>
-
-<style scoped>
-.entity-search {
-  width: auto;
-  min-width: 500px;
-}
-
-.search-field-select {
-  width: 150px;
-  margin-right: 0;
-}
-
-.match-type-select {
-  width: 100px;
-  margin-left: 0;
-}
-</style>

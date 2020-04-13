@@ -7,7 +7,10 @@
       :headers="headers"
       :on-success="handleSuccess"
     >
-      <el-button icon="el-icon-folder-opened" />
+      <el-button icon="el-icon-upload2" slot="trigger" />
+      <a class="download-link" download v-show="this.path" :href="downloadUrl">
+        <el-button icon="el-icon-download" />
+      </a>
     </el-upload>
   </el-input>
 </template>
@@ -49,6 +52,29 @@ export default {
     path(next) {
       this.$emit('input', next)
     }
+  },
+  computed: {
+    downloadUrl() {
+      return project.baseRequestUrl + '/api/file?path=' + this.path
+    }
   }
 }
 </script>
+
+<style scoped>
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.download-link {
+  display: inline-block;
+  margin-left: 20px !important;
+}
+
+.download-link button {
+  margin-left: 0;
+  border-radius: 0 !important;
+  border-left: 1px solid #dcdfe6 !important;
+}
+</style>

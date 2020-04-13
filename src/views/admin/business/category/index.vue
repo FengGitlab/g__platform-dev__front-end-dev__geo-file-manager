@@ -38,17 +38,11 @@
 </template>
 
 <script>
-import EntitySearch from '@/components/EntitySearch'
-import EntityTable from '@/components/EntityTable'
-import EntityPagination from '@/components/EntityPagination'
 import Editor from './Editor'
 import request from '@/utils/requestUtils'
 
 export default {
   components: {
-    EntitySearch,
-    EntityTable,
-    EntityPagination,
     Editor
   },
   data() {
@@ -148,8 +142,8 @@ export default {
     handleEdit(entity) {
       this.$refs.editor.edit(entity)
     },
-    handleEditFinish(refetch) {
-      refetch && this.fetchPage()
+    handleEditFinish() {
+      this.fetchPage()
     },
     handleSelect(rows) {
       this.selectedIds = rows.map(row => row.id)
