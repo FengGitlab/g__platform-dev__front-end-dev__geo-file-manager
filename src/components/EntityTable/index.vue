@@ -4,8 +4,8 @@
     v-loading.lock="loading"
     show-overflow-tooltip
     highlight-current-row
-    default-expand-all
     row-key="id"
+    :default-expand-all="expandAll"
     :data="elements"
     :tree-props="{children: children}"
     @row-dblclick="handleEdit"
@@ -70,6 +70,9 @@ export default {
       default: ''
     },
     editable: {
+      default: true
+    },
+    expandAll: {
       default: true
     }
   },

@@ -1,3 +1,16 @@
+export function findSuperComponent(comp, name) {
+  if (
+    comp.$options &&
+    comp.$options._componentTag &&
+    camelToMidLine(comp.$options._componentTag) === camelToMidLine(name)
+  ) {
+    return comp
+  }
+  if (comp.$parent) {
+    return findSuperComponent(comp.$parent, name)
+  }
+}
+
 export function findSubComponent(comp, name) {
   for (let child of comp.$children) {
     if (
@@ -12,19 +25,6 @@ export function findSubComponent(comp, name) {
     if (child.$children && child.$children.length > 0) {
       return findSubComponent(child, name)
     }
-  }
-}
-
-export function findSuperComponent(comp, name) {
-  if (
-    comp.$options &&
-    comp.$options._componentTag &&
-    camelToMidLine(comp.$options._componentTag) === camelToMidLine(name)
-  ) {
-    return comp
-  }
-  if (comp.$parent) {
-    return findSuperComponent(comp.$parent, name)
   }
 }
 

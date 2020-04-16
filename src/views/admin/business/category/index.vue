@@ -18,7 +18,7 @@
         :loading="fetching"
         @edit="handleEdit"
         @select="handleSelect"
-        @addChild="handlAddChild"
+        @add-child="handleEdit({ 'parent.id': $event.id })"
       />
     </el-main>
 
@@ -163,9 +163,6 @@ export default {
       ).then(() => {
         this.fetchDelete()
       })
-    },
-    handlAddChild(row) {
-      this.$refs.editor.edit({ 'parent.id': row.id })
     }
   }
 }

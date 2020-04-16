@@ -1,7 +1,8 @@
 <template>
   <!-- 简单的文件上传案例 -->
   <div>
-    <file-input v-model="path"/>
+    <!-- <file-input v-model="path"/> -->
+    <img-input v-model="path"/>
   </div>
 </template>
 

@@ -11,5 +11,5 @@ export default {
   /**
    * 接口地址
    */
-  baseRequestUrl: 'http://192.168.100.100:8088/'
+  baseRequestUrl: 'http://192.168.1.136:8088/'
 }
