@@ -19,6 +19,7 @@
 
 <script>
 import project from '@/configs/project'
+import nav from '@/configs/nav'
 import request from '@/utils/requestUtils'
 import { setToken } from '@/utils/tokenUtils'
 
@@ -45,7 +46,7 @@ export default {
         .then(result => {
           setToken(result.data)
           this.logining = false
-          this.$router.push({ name: 'Dashboard' })
+          this.$router.push(nav[0])
         })
         .catch(error => {
           this.logining = false
