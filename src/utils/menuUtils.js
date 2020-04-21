@@ -46,7 +46,12 @@ export function getTitleByPermission(name) {
   return title ? `${prefix}[${title}]` : name
 }
 
-export function getWhitelistFromUser(user) {
+export function getNavFromUser(user) {
+  return getNavWithWhitelist(getWhitelistFromUser(user))
+
+}
+
+function getWhitelistFromUser(user) {
   let whitelist = []
   let roles = user.roles
   if (roles && roles.length > 0) {
@@ -91,7 +96,7 @@ function cleanNav(navs) {
   }
 }
 
-export function getNavWithWhitelist(nav, whitelist) {
+function getNavWithWhitelist(whitelist) {
   let navCopy = deepCopyPojo(nav)
   calcNav(navCopy, whitelist)
   cleanNav(navCopy)

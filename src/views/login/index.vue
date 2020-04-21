@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="login-card-background">
     <el-card class="login-card">
       <el-row class="login-logo">{{ title }}</el-row>
       <el-form>
@@ -46,7 +46,7 @@ export default {
         .then(result => {
           setToken(result.data)
           this.logining = false
-          this.$router.push(nav[0])
+          this.$router.push({name: 'Admin'})
         })
         .catch(error => {
           this.logining = false
@@ -57,6 +57,15 @@ export default {
 </script>
 
 <style scoped>
+.login-card-background {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: #fafafa;
+}
+
 .login-card {
   position: absolute;
   left: 0;

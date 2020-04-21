@@ -1,21 +1,21 @@
 <template>
-  <el-submenu class="nav-sub-menu" :index="path">
+  <el-submenu class="nav-sub-menu" :index="index">
     <span slot="title">{{ title }}</span>
     <template v-for="item of items">
       <el-menu-item
         class="nav-menu-item"
         v-if="!item.children"
         :key="item.name"
-        :index="path + '/' + item.path"
+        :index="item.name"
+        @click="$router.push({name: item.name})"
       >
         <span>{{ item.meta.title }}</span>
       </el-menu-item>
       <sub-menu
         v-else
         :key="item.name"
+        :index="item.name"
         :items="item.children"
-        :path="path + '/' + item.path"
-        :index="path + '/' + item.path"
       />
     </template>
   </el-submenu>
@@ -24,7 +24,7 @@
 <script>
 export default {
   name: 'SubMenu',
-  props: ['title', 'items', 'path', 'whitelist']
+  props: ['index', 'title', 'items']
 }
 </script>
 

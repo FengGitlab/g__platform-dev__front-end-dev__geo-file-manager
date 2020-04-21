@@ -54,50 +54,35 @@ export default {
         label: 'ID',
         sortable: true,
         searchable: true,
-        width: 10,
-        formatter(row) {
-          return row.id
-        }
+        width: 10
       },
       {
         field: 'username',
         label: '用户名',
         sortable: true,
         searchable: true,
-        width: 20,
-        formatter(row) {
-          return row.username
-        }
+        width: 20
       },
       {
         field: 'loginFailTimes',
         label: '登录失败次数',
         sortable: true,
         searchable: true,
-        width: 20,
-        formatter(row) {
-          return row.loginFailTimes
-        }
+        width: 20
       },
       {
         field: 'createTime',
         label: '创建时间',
         sortable: true,
         searchable: true,
-        width: 20,
-        formatter(row) {
-          return row.createTime
-        }
+        width: 20
       },
       {
         field: 'updateTime',
         label: '更新时间',
         sortable: true,
         searchable: true,
-        width: 20,
-        formatter(row) {
-          return row.updateTime
-        }
+        width: 20
       },
       {
         field: 'disabled',

@@ -55,10 +55,7 @@ export default {
         label: 'ID',
         sortable: true,
         searchable: true,
-        width: 10,
-        formatter(row) {
-          return row.id
-        }
+        width: 10
       },
       {
         field: 'name',

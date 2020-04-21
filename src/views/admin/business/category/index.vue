@@ -50,18 +50,12 @@ export default {
       {
         field: 'name',
         label: '名称',
-        width: 20,
-        formatter(row) {
-          return row.name
-        }
+        width: 20
       },
       {
         field: 'sort',
         label: '排序',
-        width: 10,
-        formatter(row) {
-          return row.sort
-        }
+        width: 10
       },
       {
         field: 'disabled',

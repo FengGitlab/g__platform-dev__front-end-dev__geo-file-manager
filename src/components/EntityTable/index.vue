@@ -21,12 +21,15 @@
       :key="index"
       :label="col.label"
       :prop="col.field"
-      :formatter="col.formatter"
       :sortable="col.sortable ? 'custom' : false"
       :min-width="col.width + '%'"
       :header-align="index === 0 && children ? 'left' : (col.align || 'center')"
       :align="index === 0 && children ? 'left' : (col.align || 'center')"
-    />
+    >
+      <template
+        slot-scope="scope"
+      >{{ col.formatter ? col.formatter(scope.row) : col.field ? scope.row[col.field] : '' }}</template>
+    </el-table-column>
 
     <el-table-column
       align="center"
@@ -102,7 +105,7 @@ export default {
       this.$emit('select', rows)
     },
     handleAddChild(row) {
-      this.$emit('addChild', row)
+      this.$emit('add-child', row)
     }
   }
 }

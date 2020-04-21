@@ -55,20 +55,14 @@ export default {
         label: 'ID',
         sortable: true,
         searchable: true,
-        width: 10,
-        formatter(row) {
-          return row.id
-        }
+        width: 10
       },
       {
         field: 'name',
         label: '角色名',
         sortable: true,
         searchable: true,
-        width: 20,
-        formatter(row) {
-          return row.name
-        }
+        width: 20
       },
       {
         field: 'permissions',

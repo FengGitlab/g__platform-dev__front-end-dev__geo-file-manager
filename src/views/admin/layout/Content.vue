@@ -1,6 +1,6 @@
 <template>
   <transition name="content-trans" mode="out-in">
-    <router-view :key="$route.path" />
+    <router-view :key="$route.name" />
   </transition>
 </template>
 

@@ -53,30 +53,21 @@ export default {
         label: 'ID',
         sortable: true,
         searchable: true,
-        width: 10,
-        formatter(row) {
-          return row.id
-        }
+        width: 10
       },
       {
         field: 'time',
         label: '时间',
         sortable: true,
         searchable: true,
-        width: 20,
-        formatter(row) {
-          return row.time
-        }
+        width: 20
       },
       {
         field: 'name',
         label: '异常',
         sortable: true,
         searchable: true,
-        width: 20,
-        formatter(row) {
-          return row.name
-        }
+        width: 20
       }
     ]
     let searchCols = cols.filter(col => col.searchable)

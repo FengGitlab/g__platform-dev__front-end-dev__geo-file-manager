@@ -5,14 +5,14 @@
 import AdminContent from '../views/admin/layout/Content'
 
 export default [
-  {
-    path: '',
-    name: 'Dashboard',
-    component: () => import('../views/admin/dashboard'),
-    meta: {
-      title: '控制中心'
-    }
-  },
+  // {
+  //   path: '',
+  //   name: 'Dashboard',
+  //   component: () => import('../views/admin/dashboard'),
+  //   meta: {
+  //     title: '控制中心'
+  //   }
+  // },
   {
     path: 'record',
     redirect: 'record/exception',

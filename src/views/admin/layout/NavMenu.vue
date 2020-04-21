@@ -1,29 +1,30 @@
 <template>
-  <el-menu class="nav-menu" router :default-active="activeIndex">
+  <el-menu class="nav-menu" :default-active="activeIndex">
     <template v-for="item of items">
       <el-menu-item
         class="nav-menu-item"
         v-if="!item.children"
         :key="item.name"
-        :index="path + '/' + item.path"
+        :index="item.name"
+        @click="$router.push({name: item.name})"
       >
         <span>{{ item.meta.title }}</span>
       </el-menu-item>
       <sub-menu
         v-else
         :key="item.name"
+        :index="item.name"
         :title="item.meta.title"
         :items="item.children"
-        :path="path + '/' + item.path"
-        :whitelist="whitelist"
       />
     </template>
   </el-menu>
 </template>
 
 <script>
+import nav from '@/configs/nav'
 import SubMenu from './SubMenu'
-import { getWhitelistFromUser, getNavWithWhitelist } from '@/utils/menuUtils'
+import { getNavFromUser } from '@/utils/menuUtils'
 
 export default {
   name: 'NavMenu',
@@ -39,21 +40,11 @@ export default {
     }
   },
   data() {
-    let adminRoot = this.$router.options.routes.filter(
-      r => r.meta && r.meta.adminRoot
-    )[0]
-
-    let activeIndex = this.$route.path
-    let path = adminRoot.path
-    let whitelist = this.user.root ? '' : getWhitelistFromUser(this.user)
-    let items = this.user.root
-      ? adminRoot.children
-      : getNavWithWhitelist(adminRoot.children, whitelist)
+    let activeIndex = this.$route.name
+    let items = this.user.root ? nav : getNavFromUser(this.user)
 
     return {
       items: items,
-      whitelist: whitelist,
-      path: path,
       activeIndex: activeIndex
     }
   }
