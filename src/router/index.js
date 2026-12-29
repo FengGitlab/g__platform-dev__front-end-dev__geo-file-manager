@@ -38,7 +38,7 @@ router.beforeEach((to, from, next) => {
 
   const multiSlashRegex = /\/\/+/i
   let path = to.path
-  if (path.search(multiSlashRegex >= 0)) { // 双斜杠去重
+  if (path.search(multiSlashRegex) >= 0) { // 双斜杠去重
     path = path.replace(multiSlashRegex, '/')
     next(path)
     return

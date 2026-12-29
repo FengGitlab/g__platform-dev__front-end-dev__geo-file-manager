@@ -47,6 +47,11 @@ export default {
       items: items,
       activeIndex: activeIndex
     }
+  },
+  watch: {
+    $route(next, prev) {
+      this.activeIndex = this.$route.name
+    }
   }
 }
 </script>

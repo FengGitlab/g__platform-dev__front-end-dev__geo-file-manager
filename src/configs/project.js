@@ -6,10 +6,11 @@ export default {
   /**
    * 项目标题
    */
-  title: 'Froman',
+  title: 'GeoServer文件管理器',
 
   /**
    * 接口地址
    */
-  baseRequestUrl: 'http://192.168.1.136:8088/'
+  baseRequestUrl: 'http://' + window.location.host
+  // baseRequestUrl: 'http://192.168.1.136:8088'
 }

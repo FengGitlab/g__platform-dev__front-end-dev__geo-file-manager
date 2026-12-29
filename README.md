@@ -1,6 +1,10 @@
-# froman
-Bacman 的前端部分。
+# geo-file-manager
 
-# 使用方法
-1. 将 Bacman 生成好的代码放到相应的 views/ 文件夹下；
-2. 配置 configs/nav.js 中的菜单。
+- 来源：`Web.zip` → `FRONTEND/geo-file-manager`
+- 类型：前端/Web 工程
+- 目标仓库：`g__platform-dev__front-end-dev__geo-file-manager`
+- 归档时间：2026-12-29 22:03:17
+- 提交方式：按压缩包终态一次性归档
+
+## 排除项
+`.svn/`（SVN 工作副本元数据，另见提交历史说明）、`node_modules/`、`target/`、`*.class`、`*.pyc`、`*.log`、IDE 配置目录。

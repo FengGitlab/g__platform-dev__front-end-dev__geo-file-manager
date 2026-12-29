@@ -5,9 +5,12 @@
     show-overflow-tooltip
     highlight-current-row
     row-key="id"
+    :lazy="!expandAll"
+    :load="loadChildren"
     :default-expand-all="expandAll"
+    :tree-props="{children: expandAll ? children : '',  hasChildren: expandAll ? '' : children}"
     :data="elements"
-    :tree-props="{children: children}"
+    :row-class-name="rowClassName"
     @row-dblclick="handleEdit"
     @sort-change="handleSort"
     @selection-change="handleSelect"
@@ -77,6 +80,12 @@ export default {
     },
     expandAll: {
       default: true
+    },
+    rowClassName: {
+      type: Function,
+      default() {
+        return () => {}
+      }
     }
   },
   methods: {
@@ -106,6 +115,9 @@ export default {
     },
     handleAddChild(row) {
       this.$emit('add-child', row)
+    },
+    loadChildren(tree, treeNode, resolve) {
+      resolve(tree[this.children])
     }
   }
 }

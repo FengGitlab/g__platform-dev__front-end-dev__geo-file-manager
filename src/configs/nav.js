@@ -5,14 +5,6 @@
 import AdminContent from '../views/admin/layout/Content'
 
 export default [
-  // {
-  //   path: '',
-  //   name: 'Dashboard',
-  //   component: () => import('../views/admin/dashboard'),
-  //   meta: {
-  //     title: '控制中心'
-  //   }
-  // },
   {
     path: 'record',
     redirect: 'record/exception',
@@ -72,23 +64,11 @@ export default [
     ]
   },
   {
-    path: 'business',
-    redirect: 'business/category',
-    name: 'Business',
-    component: AdminContent,
+    path: 'geo-file-manager',
+    name: 'GeoFile',
+    component: () => import('../views/admin/business/geoFileManager'),
     meta: {
-      title: '业务'
-    },
-    children: [
-      {
-        path: 'category',
-        name: 'Category',
-        component: () => import('../views/admin/business/category'),
-        meta: {
-          title: '分类',
-          auth: true
-        }
-      },
-    ]
+      title: '自动发布'
+    }
   }
 ]
